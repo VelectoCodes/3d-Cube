@@ -1,0 +1,88 @@
+.container {
+    perspective: 1000px;
+    position: relative;
+    height: 200px;
+    width: 200px;
+    margin: 250px auto;
+}
+
+.cube {
+    position: relative;
+    width: 200px;
+    height: 200px;
+    transform-style: preserve-3d;
+    animation: cubeRotate 8s infinite linear;
+}
+
+.cube div {
+    position: absolute;
+    width: 200px;
+    height: 200px;
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 14px;
+    font-weight: bold;
+    color: rgba(255, 255, 255, 0.7);
+    backface-visibility: hidden;
+    background: linear-gradient(45deg, rgba(50, 0, 0, 0.4), rgba(0, 50, 0, 0.4), rgba(0, 0, 50, 0.4), rgba(50, 0, 50, 0.4));
+    background-size: 200% 200%;
+    animation: faceGlow 3s ease infinite;
+}
+
+@keyframes faceGlow {
+    0% { background-position: 0% 50%; opacity: 0.7; }
+    50% { opacity: 1; }
+    100% { background-position: 100% 50%; opacity: 0.7; }
+}
+
+.cube-front {
+    transform: translateZ(100px);
+}
+
+.cube-back {
+    transform: rotateY(180deg) translateZ(100px);
+}
+
+.cube-right {
+    transform: rotateY(90deg) translateZ(100px);
+}
+
+.cube-left {
+    transform: rotateY(-90deg) translateZ(100px);
+}
+
+.cube-top {
+    transform: rotateX(90deg) translateZ(100px);
+}
+
+.cube-bottom {
+    transform: rotateX(-90deg) translateZ(100px);
+}
+
+@keyframes cubeRotate {
+    0% { transform: rotateX(0deg) rotateY(0deg); }
+    12.5% { transform: rotateX(0deg) rotateY(90deg); }
+    25% { transform: rotateX(0deg) rotateY(180deg); }
+    37.5% { transform: rotateX(0deg) rotateY(270deg); }
+    50% { transform: rotateX(90deg) rotateY(270deg); }
+    62.5% { transform: rotateX(90deg) rotateY(180deg); }
+    75% { transform: rotateX(-90deg) rotateY(180deg); }
+    87.5% { transform: rotateX(-90deg) rotateY(90deg); }
+    100% { transform: rotateX(0deg) rotateY(0deg); }
+}
+
+body {
+    background: linear-gradient(45deg, #800000, #804000, #808000, #008000, #000080, #500050, #400040);
+    background-size: 400% 400%;
+    animation: wallpaper 15s ease infinite;
+    margin: 0;
+    height: 100vh;
+}
+
+@keyframes wallpaper {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
